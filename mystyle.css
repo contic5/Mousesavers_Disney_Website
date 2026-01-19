@@ -1,0 +1,40 @@
+:root
+{
+    --text-color: #000000;
+    --body-background-color: #0057B8;
+    --table-background-color: #F4A6C0;
+    --main-background-color: #00AEEF;
+}
+nav
+{
+    font-size:18px;
+    background-color: var(--table-background-color);
+    max-width: fit-content;
+}
+nav a
+{
+    padding-right: 10px;
+}
+table,th,td
+{
+    border-collapse: collapse;
+    border: black solid 2px;
+    background-color: var(--table-background-color);
+}
+th,td
+{
+    padding: 5px;
+}
+body
+{
+    font-family: "Lato", serif;
+    background-color: var(--body-background-color);
+}
+main
+{
+    background-color: var(--main-background-color);
+    min-height: 100vh;
+    max-width: 800px;
+    padding:10px;
+    margin: auto;
+}

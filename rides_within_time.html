@@ -1,0 +1,92 @@
+<html lang="en">
+<head>
+<title>Mousesavers Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+<link href="mystyle.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+<main>
+<h1>Mousesavers Summary Statistics</h1>
+<h2>Rides within Time</h2>
+<nav>
+<a href="disney_hotel_prices.html">Disney Hotel Prices</a>
+<a href="disney_vacation_cost_by_season.html">Disney Vacation Cost by Season</a>
+<a href="rides_within_time.html">Rides within Time</a>
+<a href="average_wait.html">Average Wait</a>    
+<a href="time_sum_for_rides.html">Time Sum for Rides</a>
+</nav>
+<h2>Setup</h2>
+<form>
+<label for="max_rank">Max Rank</label>
+<input id="max_rank" type="number" value=10>
+<label for="max_time">Max Time (Minutes)</label>
+<input id="max_time" type="number" value=180>
+<label for="direction">Direction</label>
+<select id="direction">
+<option value="ASC">Ascending</option>
+<option value="DESC" selected>Descending</option>
+</select>
+</form>
+<h2 id="progress_h2">Processing</h2>
+<h2>Results</h2>
+<div id="results" style="overflow-x:auto;"></div>
+<h2>Works Cited</h2>
+<p>Walt Disney World Prices are from the official website. <a href="https://disneyworld.disney.go.com/admission/tickets/">https://disneyworld.disney.go.com/admission/tickets/</a>. Prices are from 2024 and 2025.</p>
+<p>Hotel Prices are from <a href="https://www.mousesavers.com/">https://www.mousesavers.com/</a>. Hotel Prices were obtained in 2024.</p>
+</main>
+<script>
+function show_change()
+{
+  if(!query_complete)
+  {
+    total_dots=(total_dots+1)%4;
+    let message="Processing"+".".repeat(total_dots);
+    document.getElementById("progress_h2").innerHTML=message;
+  }
+}
+function run_query()
+{
+    var xmlhttp = new XMLHttpRequest();
+    let start_time=Date.now();
+    document.getElementById("results").innerHTML="";
+        
+    xmlhttp.onreadystatechange = function() {
+      if (this.readyState == 4 && this.status == 200) {
+        let responseText=this.responseText;
+        query_complete=true;
+        
+        let end_time=Date.now();
+                
+        /*Get seconds and 10ths of seconds*/
+        let time_to_complete=Math.round((end_time-start_time)/100)/10;
+        document.getElementById("progress_h2").innerHTML=`Query Complete (${time_to_complete}s)`;
+        document.getElementById("results").innerHTML = responseText;
+        clearInterval(show_change_interval);
+      }
+    };
+    total_dots=0;
+    query_complete=false;
+    
+    let max_rank=document.getElementById("max_rank").value;
+    let max_time=document.getElementById("max_time").value;
+    let direction=document.getElementById("direction").value;
+
+    xmlhttp.open("GET", `single_queries/rides_within_time.php?max_rank=${max_rank}&max_time=${max_time}&direction=${direction}`,true);
+    xmlhttp.send();
+    
+    if(show_change_interval!=null)
+    {
+      clearInterval(show_change_interval);
+    }
+    show_change_interval=setInterval(show_change,1000);
+}
+let show_change_interval=null;
+let query_complete=true;
+let total_dots=0;
+run_query();
+
+</script>    
+</body>
+</html>
